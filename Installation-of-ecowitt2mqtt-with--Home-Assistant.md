@@ -1,16 +1,33 @@
 My environment is proxmox V8 (debian bookworm) on Intel N100 CPU with 32Gb of ram, and Waldbelk Halley Weather Station "WH2650A-WIFI3F72" and V1.7.7 firmware. (And it's with metric system with °c and meter, not °f or inch)
 
--1 : Install on Ubuntu core 22.04 on LXC container or real server (256 Mo of ram is enough, it could even start on raspberry Pi Zero or Raspberry PI 1)
+-1 : Install Ubuntu core 22.04 on LXC container or real server (256 Mo of ram is enough, it could even start on raspberry Pi Zero or Raspberry PI 1)
 
--2 : Update OS and install dependencies :  apt update && apt upgrade && apt install nano git python3 python3-pip
+-2 : Update OS and install dependencies :  
 
--3 : Clone repository : git clone https://github.com/bachya/ecowitt2mqtt.git
+```
+apt update && apt upgrade && apt install nano git python3 python3-pip
+```
 
--4.1 : go to folder and install : cd ecowitt2mqtt/ && pip3 install.
+-3 : Clone repository : 
 
+```
+git clone https://github.com/bachya/ecowitt2mqtt.git
+```
+
+-4.1 : go to folder and install : 
+
+```
+cd ecowitt2mqtt/ && pip3 install.
+```
 -4.2 : with WSWIEW APP on Android, setting customized ecowitt upload server and give ip adress and 8080 port of your server, path should be set to /data/report.
 
--5 : edit nano /etc/systemd/system/ecowitt2mqtt.service (replace IP of mqtt broker by your own mqtt-broker ip) : 
+![](https://i.ibb.co/f8tT6xN/Screenshot-20240730-232812-WSView-Plus.png)
+
+-5 : edit file of service for autostarting ecowitt2mqtt : 
+
+```
+nano /etc/systemd/system/ecowitt2mqtt.service (replace IP of mqtt broker by your own mqtt-broker ip) : 
+```
 
 ```
 [Unit]
@@ -31,6 +48,10 @@ WantedBy=multi-user.target
 -6 : enable service and daemon and show if it's running fine : systemctl daemon-reload && systemctl enable ecowitt2mqtt.service && systemctl start ecowitt2mqtt.service && journalctl -xf
 
 -7 : add sensors on home assistant (addon Terminal SSH [enable advanced settings in profile before] and addon mqtt needed !), edit config/configuration.yaml of home assistant with this configuration : 
+
+```
+nano config/configuration.yaml
+```
 
 ```
 # Loads default set of integrations. Do not remove.
@@ -307,4 +328,12 @@ title: Waldbeck Halley (Pépinière)
 state_color: true
 ```
 
-10 : that's it, you can now use any Ecowitt-compatible station with unlimited apps.
+10 : that's it, you can now use any Ecowitt-compatible station with unlimited Home assistant machines or any device compatible with MQTT. :100: 
+
+
+![](https://i.ibb.co/p3WQ6FT/Capture-d-cran-du-2024-07-30-23-33-05.png)
+
+
+Tutorial by [PEPINATURE, la pépinière écologique et nourricière (France)](https://pepinature.com).
+
+![](https://pepinature.com/modules/ps_banner/img/0f073ff5aa4e0c6984a3db0ee759ab5e.png)
