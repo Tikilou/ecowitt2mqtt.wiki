@@ -1,4 +1,4 @@
-My environment is proxmox V8 (debian bookworm) on Intel N100 CPU with 32Gb of ram, and Waldbelk Halley Weather Station "WH2650A-WIFI3F72" and V1.7.7 firmware.
+My environment is proxmox V8 (debian bookworm) on Intel N100 CPU with 32Gb of ram, and Waldbelk Halley Weather Station "WH2650A-WIFI3F72" and V1.7.7 firmware. (And it's with metric system with °c and meter, not °f or inch)
 
 -1 : Install on Ubuntu core 22.04 on LXC container or real server (256 Mo of ram is enough, it could even start on raspberry Pi Zero or Raspberry PI 1)
 
