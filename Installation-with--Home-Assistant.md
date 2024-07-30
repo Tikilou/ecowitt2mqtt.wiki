@@ -1,13 +1,19 @@
 My environment is proxmox V8 (debian bookworm) on Intel N100 CPU with 32Gb of ram, and Waldbelk Halley Weather Station "WH2650A-WIFI3F72" and V1.7.7 firmware.
 
 -1 : Install on Ubuntu core 22.04 on LXC container or real server (256 Mo of ram is enough, it could even start on raspberry Pi Zero or Raspberry PI 1)
+
 -2 : Update OS and install dependencies :  apt update && apt upgrade && apt install nano git python3 python3-pip
+
 -3 : Clone repository : git clone https://github.com/bachya/ecowitt2mqtt.git
+
 -4.1 : go to folder and install : cd ecowitt2mqtt/ && pip3 install.
+
 -4.2 : with WSWIEW APP on Android, setting customized ecowitt upload server and give ip adress and 8080 port of your server, path should be set to /data/report.
+
 -5 : edit nano /etc/systemd/system/ecowitt2mqtt.service (replace IP of mqtt broker by your own mqtt-broker ip) : 
 
-`[Unit]
+```
+[Unit]
 Description=Ecowitt to MQTT Service
 After=network.target
 
@@ -18,13 +24,16 @@ User=root
 Group=root
 
 [Install]
-WantedBy=multi-user.target`
+WantedBy=multi-user.target
+```
+
 
 -6 : enable service and daemon and show if it's running fine : systemctl daemon-reload && systemctl enable ecowitt2mqtt.service && systemctl start ecowitt2mqtt.service && journalctl -xf
 
 -7 : add sensors on home assistant (addon Terminal SSH [enable advanced settings in profile before] and addon mqtt needed !), edit config/configuration.yaml of home assistant with this configuration : 
 
-`# Loads default set of integrations. Do not remove.
+```
+# Loads default set of integrations. Do not remove.
 default_config:
 
 # Load frontend themes from the themes folder
@@ -254,13 +263,15 @@ mqtt:
 
     - name: "Ecowitt Wind Direction Name"
       state_topic: "ecowitt2mqtt/device_1"
-      value_template: "{{ value_json.winddir_name }}"`
+      value_template: "{{ value_json.winddir_name }}"
+```
 
 -8 : restart home assistant
 
 -9 : It's possible to make a new card in Home of Home assistant, with this Yaml configuration : 
 
-`type: entities
+```
+type: entities
 entities:
   - entity: sensor.ecowitt_outdoor_temperature
     name: Température extérieure
@@ -293,6 +304,7 @@ entities:
     icon: mdi:compass
     name: Direction du vent
 title: Waldbeck Halley (Pépinière)
-state_color: true`
+state_color: true
+```
 
 10 : that's it, you can now use any Ecowitt-compatible station with unlimited apps.
